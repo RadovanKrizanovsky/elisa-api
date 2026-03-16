@@ -1,0 +1,92 @@
+@startuml
+left to right direction
+actor TTCreator as TC
+package "Create/Edit Timetables" {
+    (Empty) as CreateEmpty
+    (Duplicate) as CreateDuplicate
+    (Create) as Create
+    (Edit) as Edit
+    (Switch to different TT) as SwtchVersion
+    (Drag-and-Drop TTEvents) as DragDrop
+    (Resolve Conflicts) as Resolve
+    (Restore Previous State) as Restore
+    (Accept Conflict) as Accept
+    (Compare Timetables) as Compare
+    (Submit for Review) as Submit
+    (Delete) as Delete
+
+
+    !ifdef SHOW_NOTES
+    note  right of CreateEmpty
+        Create a new timetable
+        from scratch without inheriting
+        any data from existing TTs.
+    end note
+    note right of CreateDuplicate
+        Duplicate an existing timetable
+        as a new instance, keeping events,
+        resources, and constraints.
+    end note
+    note right of DragDrop
+        Interactive editing of timetable
+        events by linking room, time, and
+        subject events via drag-and-drop.
+    end note
+    note right of Resolve
+        Resolve system-detected conflicts
+        during editing (e.g., overcrowd).
+        Decision options include:
+        - Restore previous state
+        - Accept conflict as valid
+    end note
+    note right of Compare
+        Analyze two or more timetables
+        to identify differences in resources,
+        events, or constraints.
+    end note
+    note right of Submit
+        Mark the current timetable as
+        complete and ready for review
+        or submission.
+    end note
+    note right of Delete
+        Remove an existing timetable
+        from the system.
+    end note
+    note right of Delete
+        Change TT that is Edited
+    end note
+    !endif
+
+}
+TC --> Create
+Create --> CreateEmpty
+Create --> CreateDuplicate
+TC --> Edit
+
+Edit --> DragDrop
+DragDrop --> DragDrop
+DragDrop <<.. Resolve : extend
+TC --> Compare
+TC --> Submit
+TC --> Delete
+Resolve <|-left- Restore
+Resolve <|-right- Accept
+TC -> SwtchVersion
+
+package "Manage Resources" {
+  (Modify Resources for TT) as ModifyResources
+  !ifdef SHOW_NOTES
+  note right of ModifyResources
+    Adjust associated timetable
+    resources:
+    - Change room capacity
+    - Modify allowances
+    - Add or manage virtual subjects
+  end note
+    !endif
+
+}
+
+TC --> ModifyResources
+@enduml

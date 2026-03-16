@@ -1,0 +1,50 @@
+@startuml
+participant C as Client
+participant A as API
+participant DB as Database
+participant FS as File System
+
+Note over C,FS: 1. Schema Creation
+C->>A: POST /api/schema/ {"term": "test"}
+A->>DB: Create new schema
+A-->>C: Schema created
+
+Note over C,FS: 2. Data Location Check
+C->>A: GET /api/import/lsData/?=/
+A->>FS: List directories
+A-->>C: Available directories
+C->>A: GET /api/import/lsData/?=/ais.2024-4-18
+A->>FS: List CSV files
+A-->>C: Available CSV files
+
+Note over C,FS: 3. Terms Import
+C->>A: POST /api/imports_exports/fei/terms/import/dir/?path=/ais.2024-4-18
+A->>FS: Read terms CSV
+A->>DB: Import terms to public schema
+A-->>C: Terms imported
+
+Note over C,FS: 4. Verify Terms
+C->>A: GET /api/imports_exports/fei/terms/?department=FEI
+A->>DB: Query terms
+A-->>C: List of terms
+
+Note over C,FS: 5. Data Import for Specific Term
+C->>+A: POST /api/imports_exports/fei/import/dir/<br>?path=/ais.2024-4-18&term=629<br>Header: X-Term: test
+A->>FS: Read all CSV files
+
+rect rgb(200, 200, 240)
+    Note over A: Import Order
+    A->>DB: 1. Import room equipment
+    A->>DB: 2. Import subjects
+    A->>DB: 3. Import users
+    A->>DB: 4. Import subject-user relations
+end
+
+A-->>-C: Import complete
+
+Note over C,FS: 6. Verify Import
+C->>A: GET /api/subject-user-collisions/<br>?ordering=collision_count&subject_a=379814<br>Header: X-Term: test
+A->>DB: Query collisions
+A-->>C: Collision data
+
+@enduml

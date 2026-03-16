@@ -1,0 +1,99 @@
+@startuml
+actor TTCreator as TC
+participant "Frontend" as FE
+participant "Elisa" as BE
+participant "Database" as DB
+participant "File System" as FS
+
+TC -> FE: Wants to import 'FEI' data for new {term}
+
+group LS FILES
+loop listing files until desired directory found (with csv files)
+    FE <-> TC: Dialogs user to find import directory
+    FE -> BE: List directory contents [1]
+    note right
+    [1] curl -X GET api/import/lsData/?=/
+    end note
+    BE -> FS: read APPDATA + PATH
+    note over FS
+    accessing APPDATA directory
+    end note
+    FS -> BE: list of files and dirs
+    BE -> FE: list of files and dirs
+    TC -> FE: selects directory or navigates deeper
+end
+end
+
+group List available terms from files
+    TC -> FE: import available terms
+    FE -> BE: Import terms from directory [2]
+    note right
+    [2] curl -X POST api/imports_exports/fei/terms/import/dir/?path=%2Fais.2024-4-18
+    end note
+    BE -> FS: read all terms from files
+    FS -> BE: list of terms
+    BE -> DB: persist to public schema
+    DB -> BE: ok
+    BE -> FE: ok
+    FE -> TC: ok
+end
+
+TC -> FE: get relevant terms
+FE -> BE: Get filtered terms [3]
+note right
+[3] curl -X GET api/imports_exports/fei/terms/ \ 
+    ?department=FEI&limit=15&offset=15&ordering=-year_start
+end note
+BE -> DB: get those terms
+DB -> BE: list of terms
+BE -> FE: list of terms
+FE -> TC: list of terms
+
+group Schema Creation Process
+    note over TC
+    User wants to create new schema e.g.
+    term: "633"
+    schema name: "LS_2024_test"
+    end note
+    TC -> FE: Create new schema
+    FE -> BE: Create schema [4]
+    note right
+    [4] curl -X POST api/schemas/ -d '{"term":"LS_2024_test"}'
+    end note
+    BE -> BE: creates new schema(tenant) {term}
+    BE -> DB: Create ifn new Schema {term}
+    note over BE
+    from now on, use header X-Schema: {term}
+    to work with this term(schema) data
+    end note
+    BE->FE: success
+end
+
+group Import: Data from csv files for term(633 to schema LS_2024_test)
+    FE -> BE: Import term data \nthis term(633 to schema LS_2024_test)[5]
+    note right
+    [5] curl -X POST api/imports_exports/fei/import/dir/ \ 
+        ?path=%2Fais.2024-4-18&term=633 \ 
+        -H 'X-Term: LS_2024_test'
+    end note
+    BE -> FS: read APPDATA + PATH
+    FS -> BE: csv files
+    BE -> BE: transform to elisa model
+    BE -> DB: persist to X-term schema (LS_2024_test)
+    DB -> BE: ok
+    BE -> FE: ok
+    FE -> TC: success
+end
+
+note over FE
+If user knows what it wants to import, all steps above can be aligned.
+form FE:
+    - path to csv files\t"/ais.2024-4-18"
+    - term_id\t\t"633"
+    - schema name\t"LS_2024_test"
+
+[4] curl -X POST api/schemas/ -d '{"term":"LS_2024_test"}'
+[5] curl -X POST api/imports_exports/fei/import/dir/?path=%2Fais.2024-4-18&term=633 -H 'X-Term: LS_2024_test'
+end note
+
+@enduml

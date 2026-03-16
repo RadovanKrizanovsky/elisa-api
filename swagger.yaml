@@ -1,0 +1,4233 @@
+openapi: 3.0.3
+info:
+  title: Elisa endpoint docs
+  version: 1.0.0
+  description: API Documentation
+paths:
+  /api/allowence/:
+    get:
+      operationId: allowence_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: event_type
+        schema:
+          type: integer
+        description: Filter by event type ID (1=Lecture, 2=Exercise, 2=Seminar, etc.)
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: subject
+        schema:
+          type: integer
+        description: Filter by subject ID
+      tags:
+      - Allowance
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Allowance'
+          description: ''
+    post:
+      operationId: allowence_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      tags:
+      - Allowance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AllowanceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AllowanceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AllowanceRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Allowance'
+          description: ''
+  /api/allowence/{id}/:
+    get:
+      operationId: allowence_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this allowance.
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      tags:
+      - Allowance
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Allowance'
+          description: ''
+    put:
+      operationId: allowence_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this allowance.
+        required: true
+      tags:
+      - Allowance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AllowanceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AllowanceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AllowanceRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Allowance'
+          description: ''
+    patch:
+      operationId: allowence_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this allowance.
+        required: true
+      tags:
+      - Allowance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAllowanceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAllowanceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAllowanceRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Allowance'
+          description: ''
+    delete:
+      operationId: allowence_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this allowance.
+        required: true
+      tags:
+      - Allowance
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/buildings/:
+    get:
+      operationId: buildings_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: abbrev
+        schema:
+          type: string
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      - in: query
+        name: name
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      tags:
+      - Building
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Building'
+          description: ''
+    post:
+      operationId: buildings_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      tags:
+      - Building
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BuildingRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BuildingRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BuildingRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Building'
+          description: ''
+  /api/buildings/{id}/:
+    get:
+      operationId: buildings_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this building.
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      tags:
+      - Building
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Building'
+          description: ''
+    put:
+      operationId: buildings_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this building.
+        required: true
+      tags:
+      - Building
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BuildingRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BuildingRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BuildingRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Building'
+          description: ''
+    patch:
+      operationId: buildings_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this building.
+        required: true
+      tags:
+      - Building
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBuildingRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBuildingRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBuildingRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Building'
+          description: ''
+    delete:
+      operationId: buildings_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this building.
+        required: true
+      tags:
+      - Building
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/equipment/:
+    get:
+      operationId: equipment_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      - in: query
+        name: name
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      tags:
+      - Equipment
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Equipment'
+          description: ''
+    post:
+      operationId: equipment_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      tags:
+      - Equipment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EquipmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EquipmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EquipmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Equipment'
+          description: ''
+  /api/equipment/{id}/:
+    get:
+      operationId: equipment_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        description: A unique value identifying this equipment.
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      tags:
+      - Equipment
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Equipment'
+          description: ''
+    put:
+      operationId: equipment_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        description: A unique value identifying this equipment.
+        required: true
+      tags:
+      - Equipment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EquipmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EquipmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EquipmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Equipment'
+          description: ''
+    patch:
+      operationId: equipment_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        description: A unique value identifying this equipment.
+        required: true
+      tags:
+      - Equipment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEquipmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEquipmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEquipmentRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Equipment'
+          description: ''
+    delete:
+      operationId: equipment_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        description: A unique value identifying this equipment.
+        required: true
+      tags:
+      - Equipment
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/import/lsData/:
+    get:
+      operationId: import_lsData_retrieve
+      description: Lists all files and directories in the specified path under the
+        DATA directory.
+      summary: List contents of a directory in the DATA directory
+      parameters:
+      - in: query
+        name: path
+        schema:
+          type: string
+        description: Specifies the target directory path
+        required: true
+      tags:
+      - Import
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: Directory contents
+        '400':
+          description: The specified path points to a file.
+        '404':
+          description: No such path or directory.
+  /api/imports_exports/fei/import/db/:
+    post:
+      operationId: imports_exports_fei_import_db_create
+      description: Import data by connecting to the live FEI database.
+      summary: Import data from live AIS DB
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: id
+        schema:
+          type: integer
+        description: Timetable ID
+        required: true
+      tags:
+      - 'ImportExport/FEI: Imports'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ok_serializer'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Err_serializer'
+          description: ''
+  /api/imports_exports/fei/import/dir/:
+    post:
+      operationId: imports_exports_fei_import_dir_create
+      description: Import FEI exports from dir specified.
+      summary: Import FEI dataset from DATA directory
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: path
+        schema:
+          type: string
+        description: Specifies the target directory path
+        required: true
+      - in: query
+        name: term
+        schema:
+          type: integer
+        description: Specifies the AIS term to import; if not specified, imports terms
+          first, call GET get_terms
+      tags:
+      - 'ImportExport/FEI: Imports'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ok_serializer'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Err_serializer'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Err_serializer'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Err_serializer'
+          description: ''
+  /api/imports_exports/fei/import/zip/:
+    post:
+      operationId: imports_exports_fei_import_zip_create
+      description: Import data from a ZIP file. Optionally persist it in the DATA
+        directory.
+      summary: Import DB data from ZIP of CSVs
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      tags:
+      - 'ImportExport/FEI: Imports'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: ZIP file containing CSV data
+                persist:
+                  type: boolean
+                  description: Whether to persist the ZIP in the DATA directory
+                  default: false
+                term:
+                  type: integer
+                  description: AIS term to import
+                  example: 2023
+              required:
+              - file
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ok_serializer'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Err_serializer'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Err_serializer'
+          description: ''
+  /api/imports_exports/fei/terms/:
+    get:
+      operationId: imports_exports_fei_terms_list
+      description: |-
+        ViewSet for retrieving and importing AIS terms.
+        GET operations for terms data, POST operations for imports.
+      parameters:
+      - in: query
+        name: department
+        schema:
+          type: string
+      - in: query
+        name: department__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: id
+        schema:
+          type: integer
+      - in: query
+        name: id__in
+        schema:
+          type: array
+          items:
+            type: integer
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: next
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: phd
+        schema:
+          type: boolean
+      - in: query
+        name: prev
+        schema:
+          type: integer
+      - in: query
+        name: semester
+        schema:
+          type: string
+          x-spec-enum-id: eaee586132c15c25
+          enum:
+          - LS
+          - ZS
+        description: |-
+          * `ZS` - Zimny
+          * `LS` - Letny
+      - in: query
+        name: semester__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: year_start
+        schema:
+          type: string
+        description: Filter by exact year (e.g., 2023/2024)
+      - in: query
+        name: year_start__gte
+        schema:
+          type: string
+      - in: query
+        name: year_start__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: year_start__lte
+        schema:
+          type: string
+      - in: query
+        name: year_start_contains
+        schema:
+          type: string
+        description: Filter by partial year (e.g., 2023)
+      tags:
+      - 'ImportExport/FEI: Terms'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAISObdobieList'
+          description: ''
+  /api/imports_exports/fei/terms/{id}/:
+    get:
+      operationId: imports_exports_fei_terms_retrieve
+      description: |-
+        ViewSet for retrieving and importing AIS terms.
+        GET operations for terms data, POST operations for imports.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        description: A unique value identifying this AIS obdobie.
+        required: true
+      tags:
+      - 'ImportExport/FEI: Terms'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AISObdobie'
+          description: ''
+  /api/imports_exports/fei/terms/import/dir/:
+    post:
+      operationId: imports_exports_fei_terms_import_dir_create
+      description: Import data from a directory in the DATA folder.
+      summary: Import terms from directory
+      parameters:
+      - in: query
+        name: path
+        schema:
+          type: string
+        description: Directory path in DATA folder
+        required: true
+      tags:
+      - 'ImportExport/FEI: Terms'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ok_serializer'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Err_serializer'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Err_serializer'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Err_serializer'
+          description: ''
+  /api/imports_exports/fei/terms/import/zip/:
+    post:
+      operationId: imports_exports_fei_terms_import_zip_create
+      description: Import data from a ZIP file. Optionally persist it in the DATA
+        directory.
+      summary: Import terms from ZIP file
+      tags:
+      - 'ImportExport/FEI: Terms'
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                persist:
+                  type: boolean
+                  default: false
+              required:
+              - file
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ok_serializer'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Err_serializer'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Err_serializer'
+          description: ''
+  /api/room-equipment/:
+    get:
+      operationId: room_equipment_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: count
+        schema:
+          type: integer
+      - in: query
+        name: equipment
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: room
+        schema:
+          type: string
+      tags:
+      - Room Equipment
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomEquipment'
+          description: ''
+    post:
+      operationId: room_equipment_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      tags:
+      - Room Equipment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomEquipmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomEquipmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomEquipmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomEquipment'
+          description: ''
+  /api/room-equipment/{id}/:
+    get:
+      operationId: room_equipment_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room equipment.
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      tags:
+      - Room Equipment
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomEquipment'
+          description: ''
+    put:
+      operationId: room_equipment_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room equipment.
+        required: true
+      tags:
+      - Room Equipment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomEquipmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomEquipmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomEquipmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomEquipment'
+          description: ''
+    patch:
+      operationId: room_equipment_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room equipment.
+        required: true
+      tags:
+      - Room Equipment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomEquipmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomEquipmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomEquipmentRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomEquipment'
+          description: ''
+    delete:
+      operationId: room_equipment_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room equipment.
+        required: true
+      tags:
+      - Room Equipment
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/rooms/:
+    get:
+      operationId: rooms_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: building
+        schema:
+          type: integer
+      - in: query
+        name: capacity
+        schema:
+          type: integer
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      - in: query
+        name: name
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      tags:
+      - Rooms
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Room'
+          description: ''
+    post:
+      operationId: rooms_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      tags:
+      - Rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+  /api/rooms/{id}/:
+    get:
+      operationId: rooms_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        description: A unique value identifying this room.
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      tags:
+      - Rooms
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+    put:
+      operationId: rooms_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        description: A unique value identifying this room.
+        required: true
+      tags:
+      - Rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+    patch:
+      operationId: rooms_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        description: A unique value identifying this room.
+        required: true
+      tags:
+      - Rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+    delete:
+      operationId: rooms_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        description: A unique value identifying this room.
+        required: true
+      tags:
+      - Rooms
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/schemas/:
+    get:
+      operationId: schemas_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      tags:
+      - Schema
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/schema'
+          description: ''
+    post:
+      operationId: schemas_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      tags:
+      - Schema
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/schemaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/schemaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/schemaRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/schema'
+          description: ''
+  /api/schemas/{id}/:
+    get:
+      operationId: schemas_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schema.
+        required: true
+      tags:
+      - Schema
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/schema'
+          description: ''
+    put:
+      operationId: schemas_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schema.
+        required: true
+      tags:
+      - Schema
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/schemaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/schemaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/schemaRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/schema'
+          description: ''
+    patch:
+      operationId: schemas_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schema.
+        required: true
+      tags:
+      - Schema
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedschemaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedschemaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedschemaRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/schema'
+          description: ''
+    delete:
+      operationId: schemas_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: query
+        name: force
+        schema:
+          type: boolean
+        description: If true, deactivates and deletes an active schema. If false,
+          prevents deletion of active schemas.
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schema.
+        required: true
+      tags:
+      - Schema
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/schemas/{id}/activate/:
+    post:
+      operationId: schemas_activate_create
+      description: Explicit endpoint to activate a schema
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this schema.
+        required: true
+      tags:
+      - Schema
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/schema'
+          description: ''
+  /api/subject-groups/:
+    get:
+      operationId: subject_groups_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      - in: query
+        name: name
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: subject
+        schema:
+          type: integer
+      - in: query
+        name: subject__code
+        schema:
+          type: string
+      - in: query
+        name: subject__nominal_semester
+        schema:
+          type: integer
+      tags:
+      - Subject Groups
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SubjectGroup'
+          description: ''
+    post:
+      operationId: subject_groups_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      tags:
+      - Subject Groups
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubjectGroupRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubjectGroupRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubjectGroupRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubjectGroup'
+          description: ''
+  /api/subject-groups/{id}/:
+    get:
+      operationId: subject_groups_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject group.
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      tags:
+      - Subject Groups
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubjectGroup'
+          description: ''
+    put:
+      operationId: subject_groups_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject group.
+        required: true
+      tags:
+      - Subject Groups
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubjectGroupRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubjectGroupRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubjectGroupRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubjectGroup'
+          description: ''
+    patch:
+      operationId: subject_groups_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject group.
+        required: true
+      tags:
+      - Subject Groups
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectGroupRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectGroupRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectGroupRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubjectGroup'
+          description: ''
+    delete:
+      operationId: subject_groups_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject group.
+        required: true
+      tags:
+      - Subject Groups
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/subject-user-collisions/:
+    get:
+      operationId: subject_user_collisions_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: subject_a
+        schema:
+          type: integer
+      - in: query
+        name: subject_b
+        schema:
+          type: integer
+      tags:
+      - Subject User Collisions
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CrossSubjectCollision'
+          description: ''
+  /api/subject-user-roles/:
+    get:
+      operationId: subject_user_roles_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      - in: query
+        name: name
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: subject
+        schema:
+          type: integer
+      - in: query
+        name: user
+        schema:
+          type: integer
+      tags:
+      - Subject User Roles
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SubjectUserRole'
+          description: ''
+    post:
+      operationId: subject_user_roles_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      tags:
+      - Subject User Roles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubjectUserRoleRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubjectUserRoleRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubjectUserRoleRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubjectUserRole'
+          description: ''
+  /api/subject-user-roles/{id}/:
+    get:
+      operationId: subject_user_roles_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject user role.
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      tags:
+      - Subject User Roles
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubjectUserRole'
+          description: ''
+    put:
+      operationId: subject_user_roles_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject user role.
+        required: true
+      tags:
+      - Subject User Roles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubjectUserRoleRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubjectUserRoleRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubjectUserRoleRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubjectUserRole'
+          description: ''
+    patch:
+      operationId: subject_user_roles_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject user role.
+        required: true
+      tags:
+      - Subject User Roles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectUserRoleRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectUserRoleRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectUserRoleRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubjectUserRole'
+          description: ''
+    delete:
+      operationId: subject_user_roles_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject user role.
+        required: true
+      tags:
+      - Subject User Roles
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/subjects/:
+    get:
+      operationId: subjects_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: code
+        schema:
+          type: string
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      - in: query
+        name: name
+        schema:
+          type: string
+      - in: query
+        name: nominal_semester
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      tags:
+      - Subjects
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Subject'
+          description: ''
+    post:
+      operationId: subjects_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      tags:
+      - Subjects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+  /api/subjects/{id}/:
+    get:
+      operationId: subjects_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject.
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      tags:
+      - Subjects
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+    put:
+      operationId: subjects_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject.
+        required: true
+      tags:
+      - Subjects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubjectRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+    patch:
+      operationId: subjects_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject.
+        required: true
+      tags:
+      - Subjects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSubjectRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+          description: ''
+    delete:
+      operationId: subjects_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this subject.
+        required: true
+      tags:
+      - Subjects
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/subjects/get_student_count/:
+    get:
+      operationId: subjects_get_student_count_retrieve
+      description: Returns the count of students for a specific subject or for all
+        subjects if no subject_id is provided. Invalid subject_id results in ok with
+        count 0.
+      summary: Retrieve the count of students for a subject
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: subject_id
+        schema:
+          type: integer
+        description: ID of the subject to filter by
+      tags:
+      - Subjects
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    subject_id:
+                      type: integer
+                    student_count:
+                      type: integer
+              examples:
+                SpecificSubject:
+                  value:
+                  - '101': 25
+                  summary: Specific Subject
+                  description: Response when a specific subject_id is provided. In
+                    this case, subject 101 has 25 students.
+                AllSubjects:
+                  value:
+                  - '101': 25
+                  - '102': 30
+                  - '103': 45
+                  summary: All Subjects
+                  description: Response when no subject_id is provided. It returns
+                    the count of students for all subjects.
+          description: List of subjects with student counts.
+  /api/token/:
+    post:
+      operationId: token_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/token/refresh/:
+    post:
+      operationId: token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/tt/:
+    get:
+      operationId: tt_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: created_at
+        schema:
+          type: string
+          format: date
+        description: 'Filter by creation date (format: YYYY-MM-DD)'
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      - in: query
+        name: name
+        schema:
+          type: string
+        description: Case-insensitive search for timetable name
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: program
+        schema:
+          type: string
+        description: Regex-based search for study program code (e.g., BIT, MIT)
+      - in: query
+        name: status
+        schema:
+          type: string
+          x-spec-enum-id: 3f2b9eecdc5027d9
+          enum:
+          - HIDDEN
+          - PUBLISHED
+          - WIP
+        description: |-
+          Filter by status: draft (initial), published (visible), archived (historical)
+
+          * `PUBLISHED` - Published
+          * `HIDDEN` - Hidden
+          * `WIP` - Work In Progress
+      - in: query
+        name: updated_at
+        schema:
+          type: string
+          format: date
+        description: 'Filter by last update date (format: YYYY-MM-DD)'
+      tags:
+      - TimeTable
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TT'
+          description: ''
+    post:
+      operationId: tt_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      tags:
+      - TimeTable
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TTRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TTRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TTRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TT'
+          description: ''
+  /api/tt/{id}/:
+    get:
+      operationId: tt_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tt.
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      tags:
+      - TimeTable
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TT'
+          description: ''
+    put:
+      operationId: tt_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tt.
+        required: true
+      tags:
+      - TimeTable
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TTRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TTRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TTRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TT'
+          description: ''
+    patch:
+      operationId: tt_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tt.
+        required: true
+      tags:
+      - TimeTable
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTTRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTTRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTTRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TT'
+          description: ''
+    delete:
+      operationId: tt_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tt.
+        required: true
+      tags:
+      - TimeTable
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/ttecontroller/generate-tte-events/:
+    get:
+      operationId: ttecontroller_generate_tte_events_list
+      description: Import FEI exports from dir specified.
+      summary: Import FEI dataset from DATA directory
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: subjectgroup_name
+        schema:
+          type: string
+        description: Specifies the subjectgroup name
+        required: true
+      - in: query
+        name: tt_name
+        schema:
+          type: string
+        description: Specifies the tt name
+        required: true
+      - in: query
+        name: tt_program
+        schema:
+          type: string
+        description: Specifies the tt program
+        required: true
+      tags:
+      - TimeTable Event controller
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TTEvent'
+          description: ''
+  /api/ttevent/:
+    get:
+      operationId: ttevent_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: query
+        name: day_of_week
+        schema:
+          type: integer
+        description: Day of week (0=Monday, 1=Tuesday, ..., 6=Sunday)
+      - in: query
+        name: duration
+        schema:
+          type: integer
+        description: Event duration in number of time slots
+      - in: query
+        name: event_type
+        schema:
+          type: integer
+        description: Filter by event type ID (lecture, lab, etc.)
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: room
+        schema:
+          type: integer
+        description: Filter by room ID
+      - in: query
+        name: start_time
+        schema:
+          type: number
+        description: Time slot (e.g., 0=07:00, 1=8:30, 2=10:00)
+      - in: query
+        name: subject
+        schema:
+          type: integer
+        description: Filter by subject ID
+      - in: query
+        name: subject__code
+        schema:
+          type: string
+        description: Regex search for subject code (e.g., API, AZA)
+      - in: query
+        name: tt
+        schema:
+          type: integer
+        description: Filter by timetable ID
+      - in: query
+        name: weeks_bitmask
+        schema:
+          type: integer
+        description: Binary mask for weeks (e.g., 15=first 4 weeks, 255=first 8 weeks)
+      tags:
+      - TimeTable Events
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TTEvent'
+          description: ''
+    post:
+      operationId: ttevent_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      tags:
+      - TimeTable Events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TTEventRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TTEventRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TTEventRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TTEvent'
+          description: ''
+  /api/ttevent/{id}/:
+    get:
+      operationId: ttevent_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tt event.
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      tags:
+      - TimeTable Events
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TTEvent'
+          description: ''
+    put:
+      operationId: ttevent_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tt event.
+        required: true
+      tags:
+      - TimeTable Events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TTEventRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TTEventRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TTEventRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TTEvent'
+          description: ''
+    patch:
+      operationId: ttevent_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tt event.
+        required: true
+      tags:
+      - TimeTable Events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTTEventRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTTEventRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTTEventRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TTEvent'
+          description: ''
+    delete:
+      operationId: ttevent_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: header
+        name: X-Term
+        schema:
+          type: string
+          default: term_WS_2024_2025
+        description: Term provided in a header, e.g., 'term_WS_2024_2025'
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tt event.
+        required: true
+      tags:
+      - TimeTable Events
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/users/:
+    get:
+      operationId: users_list
+      description: Returns a paginated list of all available objects. Can be filtered
+        using query parameters.
+      summary: List all objects
+      parameters:
+      - in: query
+        name: full_name
+        schema:
+          type: string
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: username
+        schema:
+          type: string
+      tags:
+      - User
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+          description: ''
+    post:
+      operationId: users_create
+      description: Creates a new object with the provided data. Returns the created
+        object.
+      summary: Create new object
+      tags:
+      - User
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/users/{id}/:
+    get:
+      operationId: users_retrieve
+      description: Retrieves a specific object by its unique identifier (ID).
+      summary: Get single object
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      - in: query
+        name: max-level
+        schema:
+          type: integer
+          default: 1
+        description: Maximum nesting level for serialized objects.Use with causion
+          of circular references
+      tags:
+      - User
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    put:
+      operationId: users_update
+      description: Fully updates an existing object. All fields must be provided.
+      summary: Update object
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - User
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    patch:
+      operationId: users_partial_update
+      description: Partially updates an existing object. Only specified fields will
+        be modified.
+      summary: Partial update object
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - User
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserRequest'
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    delete:
+      operationId: users_destroy
+      description: Permanently removes the specified object from the database.
+      summary: Delete object
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - User
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    AISObdobie:
+      type: object
+      description: Serializer for AIS terms
+      properties:
+        id:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        semester:
+          enum:
+          - ZS
+          - LS
+          type: string
+          description: |-
+            * `ZS` - Zimny
+            * `LS` - Letny
+          x-spec-enum-id: eaee586132c15c25
+        year_start:
+          type: string
+          maxLength: 9
+        phd:
+          type: boolean
+        department:
+          type: string
+          maxLength: 10
+        prev:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        next:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        start_date:
+          type: string
+          format: date-time
+        end_date:
+          type: string
+          format: date-time
+      required:
+      - department
+      - end_date
+      - id
+      - semester
+      - start_date
+      - year_start
+    Allowance:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        subject:
+          type: string
+          readOnly: true
+        event_type:
+          type: string
+          readOnly: true
+        amount:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+    AllowanceRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        amount:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+    Building:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        abbrev:
+          type: string
+          maxLength: 25
+      required:
+      - abbrev
+      - name
+    BuildingRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        abbrev:
+          type: string
+          minLength: 1
+          maxLength: 25
+      required:
+      - abbrev
+      - name
+    CrossSubjectCollision:
+      type: object
+      properties:
+        subject_a:
+          type: integer
+          nullable: true
+        subject_b:
+          type: integer
+          nullable: true
+        collision_count:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        subject_a_code:
+          type: string
+          nullable: true
+          maxLength: 50
+        subject_b_code:
+          type: string
+          nullable: true
+          maxLength: 50
+      required:
+      - collision_count
+      - subject_a
+      - subject_b
+    Equipment:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        name:
+          type: string
+          maxLength: 255
+      required:
+      - id
+      - name
+    EquipmentRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+      required:
+      - id
+      - name
+    Err_serializer:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+          default: '2025-03-10T23:20:16.505644'
+      required:
+      - code
+      - message
+    Ok_serializer:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+          default: '2025-03-10T23:20:16.505683'
+      required:
+      - code
+      - message
+    PaginatedAISObdobieList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AISObdobie'
+    PatchedAllowanceRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        amount:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+    PatchedBuildingRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        abbrev:
+          type: string
+          minLength: 1
+          maxLength: 25
+    PatchedEquipmentRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+    PatchedRoomEquipmentRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        count:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+    PatchedRoomRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        capacity:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+    PatchedSubjectGroupRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 50
+    PatchedSubjectRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+        nominal_semester:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+    PatchedSubjectUserRoleRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+    PatchedTTEventRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        day_of_week:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        start_time:
+          type: string
+          format: time
+          nullable: true
+        duration:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+    PatchedTTRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        program:
+          type: string
+          minLength: 1
+          maxLength: 25
+        status:
+          enum:
+          - PUBLISHED
+          - HIDDEN
+          - WIP
+          type: string
+          description: |-
+            * `PUBLISHED` - Published
+            * `HIDDEN` - Hidden
+            * `WIP` - Work In Progress
+          x-spec-enum-id: 3f2b9eecdc5027d9
+    PatchedUserRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 50
+        full_name:
+          type: string
+          nullable: true
+          maxLength: 50
+        last_logout:
+          type: string
+          format: date-time
+          nullable: true
+    PatchedschemaRequest:
+      type: object
+      properties:
+        human_name:
+          type: string
+          minLength: 1
+          maxLength: 20
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        is_active:
+          type: boolean
+    Room:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        name:
+          type: string
+          maxLength: 100
+        capacity:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        building:
+          type: string
+          readOnly: true
+      required:
+      - capacity
+      - id
+      - name
+    RoomEquipment:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        room:
+          type: string
+          readOnly: true
+        equipment:
+          type: string
+          readOnly: true
+        count:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+      required:
+      - count
+    RoomEquipmentRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        count:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+      required:
+      - count
+    RoomRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        capacity:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+      required:
+      - capacity
+      - id
+      - name
+    Subject:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+        code:
+          type: string
+          maxLength: 50
+        nominal_semester:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        building:
+          type: string
+          readOnly: true
+      required:
+      - code
+      - name
+      - nominal_semester
+    SubjectGroup:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        subject:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          maxLength: 50
+      required:
+      - name
+    SubjectGroupRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 50
+      required:
+      - name
+    SubjectRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+        nominal_semester:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+      required:
+      - code
+      - name
+      - nominal_semester
+    SubjectUserRole:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        user:
+          type: string
+          readOnly: true
+        subject:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          maxLength: 255
+      required:
+      - name
+    SubjectUserRoleRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+      required:
+      - name
+    TT:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        program:
+          type: string
+          maxLength: 25
+        owner:
+          type: string
+          readOnly: true
+        status:
+          enum:
+          - PUBLISHED
+          - HIDDEN
+          - WIP
+          type: string
+          description: |-
+            * `PUBLISHED` - Published
+            * `HIDDEN` - Hidden
+            * `WIP` - Work In Progress
+          x-spec-enum-id: 3f2b9eecdc5027d9
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - name
+      - program
+    TTEvent:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        tt:
+          type: string
+          readOnly: true
+        subject:
+          type: string
+          readOnly: true
+        event_type:
+          type: string
+          readOnly: true
+        day_of_week:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        start_time:
+          type: string
+          format: time
+          nullable: true
+        duration:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        room:
+          type: string
+          readOnly: true
+        weeks_bitmask:
+          type: string
+          readOnly: true
+    TTEventRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        day_of_week:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        start_time:
+          type: string
+          format: time
+          nullable: true
+        duration:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+    TTRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        program:
+          type: string
+          minLength: 1
+          maxLength: 25
+        status:
+          enum:
+          - PUBLISHED
+          - HIDDEN
+          - WIP
+          type: string
+          description: |-
+            * `PUBLISHED` - Published
+            * `HIDDEN` - Hidden
+            * `WIP` - Work In Progress
+          x-spec-enum-id: 3f2b9eecdc5027d9
+      required:
+      - name
+      - program
+    TokenObtainPair:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+    TokenObtainPairRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - password
+      - username
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - refresh
+    User:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          maxLength: 50
+        full_name:
+          type: string
+          nullable: true
+          maxLength: 50
+        last_logout:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - username
+    UserRequest:
+      type: object
+      description: Base serializer that automatically handles nested serialization
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 50
+        full_name:
+          type: string
+          nullable: true
+          maxLength: 50
+        last_logout:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - username
+    schema:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        human_name:
+          type: string
+          maxLength: 20
+        schema_name:
+          type: string
+          readOnly: true
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        is_active:
+          type: boolean
+      required:
+      - human_name
+    schemaRequest:
+      type: object
+      properties:
+        human_name:
+          type: string
+          minLength: 1
+          maxLength: 20
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        is_active:
+          type: boolean
+      required:
+      - human_name
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+tags:
+- name: Allowance
+- name: Building
+- name: Equipment
+- name: Import
+- name: 'ImportExport/FEI: Imports'
+- name: 'ImportExport/FEI: Terms'
+- name: Room Equipment
+- name: Rooms
+- name: Schema
+- name: Subject Groups
+- name: Subject User Collisions
+- name: Subject User Roles
+- name: Subjects
+- name: TimeTable
+- name: TimeTable Event controller
+- name: TimeTable Events
+- name: User
+- name: token

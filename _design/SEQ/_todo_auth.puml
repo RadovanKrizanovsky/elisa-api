@@ -1,0 +1,29 @@
+@startuml
+actor User as U
+participant "Frontend" as FE
+participant "Elisa" as BE
+participant "LDAP Server" as LDAP
+participant "DB" as DB
+
+U -> FE: Enter university email (e.g., student@uni)
+FE -> BE: Submit email for authentication
+BE -> DB: Fetch (Id, Roles) for user
+DB --> BE: Return (Id, Roles)
+
+alt User not found in DB
+  BE --> FE: Invalid email response
+else User found
+  BE -> LDAP: Validate email with LDAP
+  LDAP --> BE: Email validated (user exists)
+  BE --> FE: Return JWT to frontend
+end
+
+FE --> U: Provide JWT for user session
+
+note over FE,BE
+JWT contains:
+- User ID
+- Roles
+end note
+
+@enduml

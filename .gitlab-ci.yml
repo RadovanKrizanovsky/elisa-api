@@ -1,0 +1,139 @@
+stages:
+  - build
+  - test
+  - deploy
+  - cleanup
+
+variables:
+  DOCKER_TLS_CERTDIR: ""
+  DOCKER_DRIVER: overlay2
+  APP_NAME: "elisa"
+  RUNNER_UID: "997"
+  RUNNER_GID: "997"
+
+before_script:
+  - export SHORT_SHA="$(echo "$CI_COMMIT_SHA" | cut -c1-8)"
+  - echo "Shortened SHA='$SHORT_SHA'"
+  - export DOCKER_PROJECT_NAME="$APP_NAME-$SHORT_SHA"
+  # Assign DB_PORT dynamically
+  - if [ -z "$DB_PORT" ]; then
+      echo "DB_PORT is not set. Assigning dynamically.";
+      export DB_PORT=$(/bin/get_free_port);
+    else
+      echo "Found existing DB_PORT=$DB_PORT";
+    fi
+
+  # Assign BACKEND_PORT dynamically
+  - if [ -z "$BACKEND_PORT" ]; then
+      echo "BACKEND_PORT is not set. Assigning dynamically.";
+      export BACKEND_PORT=$(/bin/get_free_port);
+    else
+      echo "Found existing BACKEND_PORT=$BACKEND_PORT";
+    fi
+
+  - echo "Building commit '$SHORT_SHA', project name:'$DOCKER_PROJECT_NAME'"
+  - echo "Ports allocated for this environment:"
+  - echo "  Backend:$BACKEND_PORT"
+  - echo "  Database:$DB_PORT"
+
+# 1) Build stage – build container
+build_job:
+  stage: build
+  tags:
+    - build
+  script:
+    - docker-compose -p "$DOCKER_PROJECT_NAME" up -d --build
+    - docker-compose -p "$DOCKER_PROJECT_NAME" down
+    # or if your docker-compose file has build instructions, you can do:
+    # docker-compose build
+  artifacts:
+    paths:
+      - docker-compose.yml
+
+
+# 2) Test stage
+test_job:
+  stage: test
+  tags:
+    - test
+  script:
+    # Start containers (db, backend, etc.) with a project name
+    - docker-compose -p "$DOCKER_PROJECT_NAME" up -d db
+    # - docker-compose -p "$DOCKER_PROJECT_NAME" run backend python manage.py test # MAJOR TODO uncomment after fixing issues/46
+    - docker-compose -p "$DOCKER_PROJECT_NAME" stop db
+  dependencies:
+    - build_job
+
+# 3) Deployment scripts
+# 3.1) Production (not implemented, work in progress)
+#      Containers should run on default ports (5432, 8000)
+#                            and with appropriate tags.
+wip_deploy_prod:
+  stage: deploy
+  tags:
+    - deploy
+  script:
+    - echo "Deploying image to production..."
+    - docker-compose -p production up -d  #todo implement deploy to prod
+    - echo "Deployed successfully!"
+  needs:
+    - test_job
+  when: manual
+# 3.2) Development
+#      Purpose: A developer spawn specific commit and can test backend and DB.
+deploy_dev:
+  stage: deploy
+  tags:
+    - deploy
+  script:
+    - docker-compose -p "$DOCKER_PROJECT_NAME" up -d
+    - echo "Application deployed to development environment."
+    - echo "Access backend at http://localhost:$BACKEND_PORT"
+    - echo "Ports allocated for this environment:"
+    - echo "  Backend:$BACKEND_PORT"
+    - echo "  Database:$DB_PORT"
+    # Save port info as an artifact
+    - echo "Backend:$BACKEND_PORT" > ports_info.txt
+    - echo "Database:$DB_PORT" >> ports_info.txt
+    - echo "You can use> ssh -L $BACKEND_PORT:localhost:$BACKEND_PORT <user>@<runner-machine> to access with your browser. In your browser use http://localhost:$BACKEND_PORT/api/schema/swagger-ui/"
+  artifacts:
+    paths:
+      - ports_info.txt
+    expire_in: 1h
+  needs:
+    - build_job
+  when: manual
+  environment:
+    name: "dev-$CI_COMMIT_SHORT_SHA"
+    action: start
+
+
+# 4) Undeployment/Cleanup jobs.
+# 4.1) Production (not implemented, work in progress)
+# 4.2) Development
+undeploy_dev:
+  stage: cleanup
+  tags:
+    - deploy
+  script:
+    - echo "Undeploying development environment for project:$DOCKER_PROJECT_NAME"
+    # Stop and remove containers, volumes, and network for the dev environment
+    - docker-compose -p "$DOCKER_PROJECT_NAME" down --volumes
+#    - docker volume rm $(docker volume ls -q --filter "name=${DOCKER_PROJECT_NAME}") || true
+#    - docker network rm $(docker network ls -q --filter "name=${DOCKER_PROJECT_NAME}") || true
+    - docker image rm $(docker images | grep "$DOCKER_PROJECT_NAME" | awk '{print $3}') || true
+    - echo "Development environment successfully undeployed!"
+  when: manual
+  environment:
+    name: "dev-$CI_COMMIT_SHORT_SHA"
+    action: stop
+# usual cleanup to stop and remove container with unique dependencies.
+cleanup_job:
+  stage: cleanup
+  when: always
+  script:
+    - echo "Cleaning up project-specific Docker resources..."
+    - docker rm -f $(docker ps -aq --filter "name=${DOCKER_PROJECT_NAME}")
+#    - docker volume rm $(docker volume ls -q --filter "name=${DOCKER_PROJECT_NAME}")
+#    - docker network rm $(docker network ls -q --filter "name=${DOCKER_PROJECT_NAME}")
+    - docker image rm $(docker images | grep "$DOCKER_PROJECT_NAME" | awk '{print $3}') || true

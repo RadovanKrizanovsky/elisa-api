@@ -1,0 +1,38 @@
+@startuml
+actor User as U
+participant "Django Request" as Request
+participant "DiffMiddleware" as DM
+participant "View" as V
+participant "Thread Local Storage" as TLS
+participant "Django ORM" as ORM
+participant "Database Connection" as DB
+
+
+
+U -> Request: Creating {Object} \nwith "X-Diff" header \ne.g. which TT working on
+Request -> DM: Pass Request to Middleware
+note over DM
+if X-Diff not provided,
+sequence follows with empty string,
+resulting in alt[modification not found].
+end note
+
+DM -> TLS: Store key
+DM -> V: call view
+V -> ORM: get{Object}()
+ORM -> TLS: get key
+TLS --> ORM: key
+DM -> TLS: Retrieve diff_key
+alt X-diff empty
+ORM -> DB: Insert object into DB.{object}
+else X-diff provided
+ORM -> DB: Insert object into DB.diffs_{object}
+end
+DB --> ORM: Inserted {object}
+DM -> Request: Pass modified request
+ORM --> V: pass object
+V --> DM: pass object
+DM --> Request: pass object
+Request--> U: pass object
+
+@enduml

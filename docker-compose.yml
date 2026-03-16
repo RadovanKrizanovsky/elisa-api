@@ -1,0 +1,36 @@
+version: '3.3'
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: dev
+      POSTGRES_USER: elisa
+      POSTGRES_PASSWORD: elisaelisa
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    networks:
+      - elisa-net
+
+  backend:
+    user: "${RUNNER_UID:-1000}:${RUNNER_GID:-1000}"
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      - db
+    networks:
+      - elisa-net
+
+volumes:
+  pgdata:
+
+networks:
+  elisa-net:
+      driver: bridge

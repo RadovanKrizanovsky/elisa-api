@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+!ifdef FILENAME
+package FILENAME {
+!endif
+
+
+
+A --> B
+
+
+
+
+
+!ifdef FILENAME
+}
+!endif
+@enduml

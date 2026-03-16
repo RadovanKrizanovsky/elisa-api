@@ -1,0 +1,89 @@
+@startuml
+
+!ifdef FILENAME
+package FILENAME {
+!endif
+
+left to right direction
+actor TTCreator as TC
+
+package "Users" {
+  (Reassign Users to TTEvent) as ReassignUsers
+  !ifdef SHOW_NOTES
+  note right of ReassignUsers
+    Adjust user assignments in timetable_userttevent
+    for specific timetable events.
+  end note
+  !endif
+}
+
+package "Subjects" {
+  (Modify Subject) as ModifySubject
+  !ifdef SHOW_NOTES
+  note right of ModifySubject
+    Edit attributes of existing subjects
+    in subjects_subject.
+  end note
+  !endif
+
+  (Create Virtual Subject) as CreateVirtualSubject
+  !ifdef SHOW_NOTES
+  note right of CreateVirtualSubject
+    Add a virtual subject to simulate scenarios.
+    Allows later merging of multiple subjects.
+  end note
+  !endif
+
+  (Append Subject to Subject) as AppendSubject
+  !ifdef SHOW_NOTES
+  note right of AppendSubject
+    Merge two subjects into one, inheriting
+    relations.
+  end note
+  !endif
+
+  (Change Allowance) as ChangeAllowance
+  !ifdef SHOW_NOTES
+  note right of ChangeAllowance
+    Adjust subject allowances using timetable_allowance.
+  end note
+  !endif
+}
+
+package "Rooms" {
+  (CRUD Room) as CRUDRoom
+  !ifdef SHOW_NOTES
+  note right of CRUDRoom
+    Create, update, delete, or view room records 
+    in rooms_room.
+  end note
+  !endif
+
+  (CRUD Equipment) as CRUDEquipment
+  !ifdef SHOW_NOTES
+  note right of CRUDEquipment
+    Manage equipment records in rooms_equipment.
+  end note
+  !endif
+
+  (Assign Room-Equipment) as AssignRoomEquipment
+  !ifdef SHOW_NOTES
+  note right of AssignRoomEquipment
+    Link equipment to specific rooms using 
+    rooms_roomequipment.
+  end note
+  !endif
+}
+
+TC --> ReassignUsers
+TC --> ModifySubject
+TC --> CreateVirtualSubject
+TC --> AppendSubject
+TC --> ChangeAllowance
+TC --> CRUDRoom
+TC --> CRUDEquipment
+TC --> AssignRoomEquipment
+!ifdef FILENAME
+}
+!endif
+@enduml
