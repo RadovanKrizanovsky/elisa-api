@@ -1,11 +1,8 @@
 
 
 
-# Elisa-backend: 
+# Elisa-backend (reposted here from my gitlab): 
 <img src="readme.src/elisaLogo.png" alt="Sample Image" width="200"/>
-
-produced by ChatGPT4o
-
 
 ## Backend installation:
 This should cover how to run dev server on **local host** or in **docker**.
